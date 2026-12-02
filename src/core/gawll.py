@@ -139,13 +139,13 @@ class GAwLL(GA):
                 if random.random() < self.crossover_rate:
                     off1_chrom, off2_chrom = self.crossover.cxUniform(off1_chrom, off2_chrom)
 
-                self.mutation.bit_flip_mutation(off1_chrom, self.mutation_probability)
-                self.mutation.bit_flip_mutation(off2_chrom, self.mutation_probability)
+                off1_chrom = self.mutation.bit_flip_mutation(off1_chrom, self.mutation_probability)
+                off2_chrom = self.mutation.bit_flip_mutation(off2_chrom, self.mutation_probability)
 
                 new_population.extend([Individual(off1_chrom), Individual(off2_chrom)])
             else:
                 off_chrom = parent1.chromosome.copy()
-                self.mutation.bit_flip_mutation(off_chrom, self.mutation_probability)
+                off_chrom = self.mutation.bit_flip_mutation(off_chrom, self.mutation_probability)
                 new_population.append(Individual(off_chrom))
 
         self._evaluate_individuals(new_population)
@@ -174,8 +174,8 @@ class GAwLL(GA):
                 off1_chrom, off2_chrom = self.crossover.cxUniform(
                     parent1.chromosome.copy(), parent2.chromosome.copy()
                 )
-                self.mutation.bit_flip_mutation(off1_chrom, self.mutation_probability)
-                self.mutation.bit_flip_mutation(off2_chrom, self.mutation_probability)
+                off1_chrom = self.mutation.bit_flip_mutation(off1_chrom, self.mutation_probability)
+                off2_chrom = self.mutation.bit_flip_mutation(off2_chrom, self.mutation_probability)
                 new_population.extend([Individual(off1_chrom), Individual(off2_chrom)])
 
             # 2. Linkage Learning Guided Mutation
@@ -186,7 +186,7 @@ class GAwLL(GA):
             # 3. Residual filling
             else:
                 off_chrom = parent1.chromosome.copy()
-                self.mutation.bit_flip_mutation(off_chrom, self.mutation_probability)
+                off_chrom = self.mutation.bit_flip_mutation(off_chrom, self.mutation_probability)
                 new_population.append(Individual(off_chrom))
 
         self._evaluate_individuals(new_population)
@@ -237,7 +237,7 @@ class GAwLL(GA):
                 reset_pop = []
                 for _ in range(self.population_size):
                     c = fittest.chromosome.copy()
-                    self.mutation.bit_flip_mutation(c, 0.30)  # High mutation for reset
+                    c = self.mutation.bit_flip_mutation(c, 0.30)  # High mutation for reset
                     reset_pop.append(Individual(c))
 
                 self._evaluate_individuals(reset_pop)
